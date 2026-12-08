@@ -15,6 +15,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  infrastructure:
+    name: Validate Azure infrastructure
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate Bicep and shell syntax
+        run: |
+          for template in infra/*.bicep; do
+            az bicep build --file "$template" --stdout > /dev/null
+          done
+          bash -n scripts/bootstrap-azure.sh scripts/deploy-azure.sh
+          shellcheck scripts/bootstrap-azure.sh scripts/deploy-azure.sh
+
   build:
     name: Build and test on Java 8
     runs-on: ubuntu-latest
