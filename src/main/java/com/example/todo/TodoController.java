@@ -2,6 +2,7 @@ package com.example.todo;
 
 import javax.validation.Valid;
 
+import org.springframework.boot.SpringBootVersion;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -49,6 +50,8 @@ public class TodoController {
 
     private String showTodos(Model model) {
         model.addAttribute("todos", todoService.findAll());
+        model.addAttribute("springBootVersion", SpringBootVersion.getVersion());
+        model.addAttribute("jdkVersion", System.getProperty("java.version"));
         return "index";
     }
 }

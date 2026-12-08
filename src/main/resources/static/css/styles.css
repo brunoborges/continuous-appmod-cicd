@@ -31,6 +31,8 @@ input:focus-visible, button:focus-visible { outline: 3px solid #8d9eee; outline-
 .error { color: #a12626; }
 .empty-state { padding: 2rem 1rem; background: #f7f9fc; text-align: center; border-radius: 8px; }
 footer { margin-top: 2rem; font-size: .8rem; }
+footer p { margin: 0; }
+footer p + p { margin-top: .25rem; }
 
 @media (max-width: 540px) {
     .container { padding: 1.25rem; }

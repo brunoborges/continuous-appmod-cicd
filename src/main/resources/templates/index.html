@@ -47,7 +47,10 @@
             </li>
         </ul>
     </section>
-    <footer>Sample app: tasks are stored in an in-memory H2 database and reset when the app restarts.</footer>
+    <footer>
+        <p>Sample app: tasks are stored in an in-memory H2 database and reset when the app restarts.</p>
+        <p>Spring Boot <span th:text="${springBootVersion}"></span> · JDK <span th:text="${jdkVersion}"></span></p>
+    </footer>
 </main>
 </body>
 </html>

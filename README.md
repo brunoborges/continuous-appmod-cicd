@@ -57,6 +57,8 @@ mvn spring-boot:run
 
 Open <http://localhost:8080>. Add tasks, mark them complete, undo completion,
 and delete them. Titles are required and limited to 200 characters.
+The page footer displays the running Spring Boot and JDK versions, read at runtime
+rather than hard-coded from the build configuration.
 
 Tasks are stored in an **in-memory H2 database**, shared by all visitors, and
 reset when the application restarts. Spring Boot configures the data source

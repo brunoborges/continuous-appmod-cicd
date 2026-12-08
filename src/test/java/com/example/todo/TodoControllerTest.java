@@ -3,6 +3,7 @@ package com.example.todo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.SpringBootVersion;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
@@ -42,7 +43,9 @@ class TodoControllerTest {
         mvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("index"))
-                .andExpect(content().string(containsString("No tasks yet.")));
+                .andExpect(content().string(containsString("No tasks yet.")))
+                .andExpect(content().string(containsString("Spring Boot <span>" + SpringBootVersion.getVersion() + "</span>")))
+                .andExpect(content().string(containsString("JDK <span>" + System.getProperty("java.version") + "</span>")));
         mvc.perform(get("/css/styles.css")).andExpect(status().isOk());
     }
 
@@ -72,6 +75,8 @@ class TodoControllerTest {
         mvc.perform(post("/todos").param("title", "   "))
                 .andExpect(status().isOk())
                 .andExpect(model().attributeHasFieldErrors("todoForm", "title"))
+                .andExpect(content().string(containsString("Spring Boot <span>" + SpringBootVersion.getVersion() + "</span>")))
+                .andExpect(content().string(containsString("JDK <span>" + System.getProperty("java.version") + "</span>")))
                 .andExpect(content().string(containsString("Enter a task title.")));
         char[] longTitle = new char[201];
         java.util.Arrays.fill(longTitle, 'a');
