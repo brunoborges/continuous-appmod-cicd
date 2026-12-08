@@ -4,11 +4,12 @@ cd "$(dirname "$0")/.."
 
 : "${AZURE_RESOURCE_GROUP:?Set AZURE_RESOURCE_GROUP to the bootstrapped resource group}"
 : "${GITHUB_REPOSITORY:=$(gh repo view --json nameWithOwner --jq .nameWithOwner)}"
+: "${AZURE_FEDERATED_SUBJECT:=$(gh variable get AZURE_FEDERATED_SUBJECT --repo "$GITHUB_REPOSITORY")}"
 : "${IMAGE_TAG:=$(git rev-parse HEAD)}"
 
 az deployment group create --resource-group "$AZURE_RESOURCE_GROUP" \
   --name appmod-infrastructure --template-file infra/main.bicep \
-  --parameters githubRepository="$GITHUB_REPOSITORY" --output none
+  --parameters githubSubject="$AZURE_FEDERATED_SUBJECT" --output none
 
 output() {
   az deployment group show --resource-group "$AZURE_RESOURCE_GROUP" \

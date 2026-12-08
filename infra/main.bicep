@@ -1,6 +1,6 @@
 param location string = resourceGroup().location
 param appName string = 'todo-webapp'
-param githubRepository string
+param githubSubject string
 
 var suffix = uniqueString(resourceGroup().id)
 
@@ -46,7 +46,7 @@ resource githubCredential 'Microsoft.ManagedIdentity/userAssignedIdentities/fede
   name: 'github-main'
   properties: {
     issuer: 'https://token.actions.githubusercontent.com'
-    subject: 'repo:${githubRepository}:ref:refs/heads/main'
+    subject: githubSubject
     audiences: [
       'api://AzureADTokenExchange'
     ]
