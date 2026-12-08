@@ -22,3 +22,9 @@ Update these instructions as the implementation evolves. Use the implementation 
 `.github/workflows/copilot-setup-steps.yml` uses Maven 3 preinstalled on the GitHub-hosted Ubuntu runner and installs Eclipse Temurin JDKs 8, 11, 17, 21, and 25. Java 8 is the default `JAVA_HOME` and `PATH` JDK for the current baseline. All five JDKs are registered in `~/.m2/toolchains.xml` with vendor `temurin`, major-version values (including `8`, not `1.8`), and IDs such as `temurin_21`.
 
 Use toolchain-aware Maven plugins when selecting a different build JDK. To change Maven's own runtime, set `JAVA_HOME` to the selected toolchain's `jdkHome` and prepend `$JAVA_HOME/bin` to `PATH`. Do not change the application's Java target just because newer JDKs are installed.
+
+## Azure deployment
+
+`infra/main.bicep` defines the Container Apps Consumption environment, private ACR, and managed identities. `infra/access.bicep` grants bootstrap-only RBAC; normal deployments must not require role-assignment privileges. `infra/app.bicep` deploys a digest-pinned image with managed-identity image pulls, HTTPS ingress, health probes, and one replica because H2 state is process-local.
+
+`bash scripts/bootstrap-azure.sh` uses the selected Azure CLI subscription to provision resources, deploy the app, and configure GitHub OIDC variables. `.github/workflows/deploy-azure.yml` runs `scripts/deploy-azure.sh` on pushes to `main`. The Docker build runs `mvn verify` before publishing. Keep the Dockerfile build/runtime JDKs consistent with the app baseline when modernizing. Rollouts and restarts lose all tasks; this is a public, unauthenticated demo, not a production deployment.
