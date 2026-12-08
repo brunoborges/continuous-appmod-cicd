@@ -136,9 +136,14 @@ already done so. Resources incur Azure charges; one 0.5-vCPU/1-GiB replica stays
 running, and ACR storage/builds are billed separately.
 
 GitHub authenticates through OIDC restricted to this repository's `main` branch.
+Bootstrap reads GitHub's configured subject prefix, including immutable owner and
+repository IDs where enabled, rather than assuming the older name-only format.
+For a custom OIDC subject policy, explicitly supply `AZURE_FEDERATED_SUBJECT`
+with the exact main-branch subject when bootstrapping.
 No Azure password, registry password, or client secret is stored in GitHub.
 Bootstrap writes `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`,
-`AZURE_SUBSCRIPTION_ID`, and `AZURE_RESOURCE_GROUP` as repository variables.
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, and `AZURE_FEDERATED_SUBJECT`
+as repository variables.
 The deployment identity has Contributor only on the dedicated resource group
 and AcrPush on its registry; the runtime identity has AcrPull only on the registry.
 Treat pushes and workflow edits on `main` as privileged operations, and protect
