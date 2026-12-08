@@ -1,42 +1,86 @@
-:root {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: #172033;
-    background: #f2f5fa;
-    line-height: 1.5;
+/* Early-2000s intranet look: Tahoma/Verdana, gray chrome, beveled controls, title-bar header. */
+body {
+    margin: 0;
+    padding: 20px 10px;
+    font-family: Tahoma, Verdana, "MS Sans Serif", Arial, sans-serif;
+    font-size: 12px;
+    color: #000000;
+    background: #3a6ea5;
+    line-height: 1.3;
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; padding: 2rem 1rem; }
-.container { max-width: 760px; margin: auto; padding: 2rem; background: white; border-radius: 16px; box-shadow: 0 12px 40px #17203312; }
-h1 { margin: 0; font-size: 2.2rem; }
-.eyebrow { color: #4256b5; font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
-header > p:last-child, footer { color: #596579; }
-.add-form { margin: 2rem 0; }
-label { display: block; font-weight: 600; margin-bottom: .5rem; }
-.input-row { display: flex; gap: .75rem; }
-input { flex: 1; min-width: 0; border: 1px solid #aeb8c8; border-radius: 8px; padding: .75rem; font: inherit; }
-button { border: 1px solid transparent; border-radius: 8px; padding: .7rem 1rem; background: #3348a3; color: white; font: inherit; font-weight: 600; cursor: pointer; }
-button:hover { background: #24367e; }
-input:focus-visible, button:focus-visible { outline: 3px solid #8d9eee; outline-offset: 3px; }
+.container {
+    width: 640px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #d4d0c8;
+    border: 2px outset #ffffff;
+    padding: 0 0 8px 0;
+}
+
+header {
+    background: #0a246a;
+    background: linear-gradient(to right, #0a246a, #a6caf0);
+    color: #ffffff;
+    padding: 3px 6px 6px 6px;
+    margin-bottom: 10px;
+}
+
+.eyebrow { margin: 0; font-size: 10px; font-weight: bold; color: #c0c0c0; letter-spacing: 1px; }
+h1 { margin: 0; font-size: 14px; font-weight: bold; font-family: Tahoma, Verdana, sans-serif; }
+header > p:last-child { margin: 2px 0 0 0; font-size: 11px; color: #ffffff; }
+
+.add-form {
+    margin: 0 8px 10px 8px;
+    padding: 8px;
+    border: 2px groove #ffffff;
+}
+
+label { display: block; font-weight: bold; margin-bottom: 4px; }
+.input-row { display: flex; gap: 6px; }
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 3px;
+    font-family: inherit;
+    font-size: 12px;
+    background: #ffffff;
+    border: 2px inset #ffffff;
+    border-radius: 0;
+}
+
+button {
+    padding: 2px 12px;
+    min-width: 75px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #000000;
+    background: #d4d0c8;
+    border: 2px outset #ffffff;
+    border-radius: 0;
+    cursor: default;
+}
+button:active { border-style: inset; }
+input:focus-visible, button:focus-visible { outline: 1px dotted #000000; outline-offset: -4px; }
+
+section { margin: 0 8px; background: #ffffff; border: 2px inset #ffffff; }
 .todo-list { list-style: none; margin: 0; padding: 0; }
-.todo-item { display: flex; align-items: center; gap: .75rem; padding: 1rem 0; border-top: 1px solid #e3e8f0; }
+.todo-item { display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-bottom: 1px solid #c0c0c0; }
+.todo-item:nth-child(even) { background: #eeeeee; }
 .todo-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.completed { text-decoration: line-through; color: #596579; }
-.status { font-size: .8rem; color: #596579; }
-.actions { display: flex; gap: .5rem; }
-.secondary { background: #eef1fc; color: #24367e; }
-.secondary:hover { background: #dde3f9; }
-.danger { background: #fff0f0; color: #a12626; }
-.danger:hover { background: #fbdcdc; }
-.error { color: #a12626; }
-.empty-state { padding: 2rem 1rem; background: #f7f9fc; text-align: center; border-radius: 8px; }
-footer { margin-top: 2rem; font-size: .8rem; }
-footer p { margin: 0; }
-footer p + p { margin-top: .25rem; }
+.completed { text-decoration: line-through; color: #808080; }
+.status { font-size: 11px; color: #000080; width: 40px; }
+.actions { display: flex; gap: 4px; }
+.danger { color: #800000; font-weight: bold; }
+.error { margin: 4px 0 0 0; color: #ff0000; font-weight: bold; }
+.empty-state { margin: 0; padding: 20px 8px; text-align: center; color: #808080; font-style: italic; }
 
-@media (max-width: 540px) {
-    .container { padding: 1.25rem; }
-    .input-row { flex-direction: column; }
-    .todo-item { flex-wrap: wrap; }
-    .actions { width: 100%; }
+footer {
+    margin: 10px 8px 0 8px;
+    padding: 2px 4px;
+    font-size: 11px;
+    color: #000000;
+    border: 1px inset #ffffff;
 }
+footer p { margin: 0; }
