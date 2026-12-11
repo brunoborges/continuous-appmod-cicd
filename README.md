@@ -17,14 +17,14 @@ PDF above to browse the slides in GitHub's PDF viewer.
 
 ## Spring Boot Todo Webapp
 
-A sample todo web application using **Spring Boot 2.7.18**, **Java 8**,
+A sample todo web application using **Spring Boot 4.2.0**, **Java 25**,
 **Spring MVC**, **Thymeleaf**, and **Spring Data JPA / Hibernate** with an
 embedded **H2** database. It renders HTML on the server without a JavaScript
 framework.
 
 ## Requirements
 
-- JDK 8 (or a newer JDK capable of compiling Java 8 source)
+- JDK 25 (or a newer JDK capable of compiling Java 25 source)
 - Maven 3.6.3 or newer
 
 ## Copilot cloud agent environment
@@ -162,8 +162,9 @@ AZURE_RESOURCE_GROUP=rg-continuous-appmod bash scripts/deploy-azure.sh
 Bootstrap deploys the current working tree, including uncommitted changes. Normal
 Actions builds use the exact checked-out Git commit. To roll back, revert the
 offending commit on `main`; this rebuilds and redeploys the reverted desired state.
-The Dockerfile deliberately retains Java 8; update both build and runtime images
-when a modernization changes the application's required Java version.
+The Dockerfile now targets Java 25 to match the application's required Java
+version; update both build and runtime images again if a future modernization
+changes it.
 
 ### Demo limitations and operations
 
@@ -267,8 +268,7 @@ disable the schedule if recurring runs are no longer needed.
 All state-changing routes use POST and successful changes redirect to the
 home page to avoid accidental resubmission on refresh.
 
-This intentionally uses the requested legacy stack. Spring Boot 2.x and Java 8
-are not recommended defaults for new production systems. This sample has no
+This sample has been modernized to Spring Boot 4.x and Java 25. It still has no
 authentication or CSRF protection and is intended for local learning, not
 public production use. The optional Azure configuration above exposes it only
 as a disposable demo with these limitations.
