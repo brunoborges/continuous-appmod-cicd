@@ -17,14 +17,14 @@ PDF above to browse the slides in GitHub's PDF viewer.
 
 ## Spring Boot Todo Webapp
 
-A sample todo web application using **Spring Boot 2.7.18**, **Java 8**,
+A sample todo web application using **Spring Boot 4.2.1**, **Java 25**,
 **Spring MVC**, **Thymeleaf**, and **Spring Data JPA / Hibernate** with an
 embedded **H2** database. It renders HTML on the server without a JavaScript
 framework.
 
 ## Requirements
 
-- JDK 8 (or a newer JDK capable of compiling Java 8 source)
+- JDK 25 (or a newer JDK capable of compiling the project's Java source)
 - Maven 3.6.3 or newer
 
 ## Copilot cloud agent environment
@@ -162,8 +162,8 @@ AZURE_RESOURCE_GROUP=rg-continuous-appmod bash scripts/deploy-azure.sh
 Bootstrap deploys the current working tree, including uncommitted changes. Normal
 Actions builds use the exact checked-out Git commit. To roll back, revert the
 offending commit on `main`; this rebuilds and redeploys the reverted desired state.
-The Dockerfile deliberately retains Java 8; update both build and runtime images
-when a modernization changes the application's required Java version.
+The Dockerfile now uses Java 25; update both build and runtime images
+when a future modernization changes the application's required Java version.
 
 ### Demo limitations and operations
 
@@ -244,11 +244,11 @@ into a local repository. Review artifacts before sharing them because they
 contain project details and source code.
 
 Review the result and validate the upgraded application before merging.
-The baseline build workflow uses Java 8; if an upgrade changes the required
-build JDK, verify that CI and the baseline documentation in the result pull
-request reflect that change. Installing multiple JDKs here does not itself change the
-application's Java target. CLI runs consume the token owner's Copilot usage;
-disable the schedule if recurring runs are no longer needed.
+The baseline build workflow now targets Java 25; if a future upgrade changes the
+required build JDK, verify that CI and the baseline documentation in the result
+pull request reflect that change. Installing multiple JDKs here does not itself
+change the application's Java target. CLI runs consume the token owner's Copilot
+usage; disable the schedule if recurring runs are no longer needed.
 
 ## Structure
 
@@ -267,8 +267,9 @@ disable the schedule if recurring runs are no longer needed.
 All state-changing routes use POST and successful changes redirect to the
 home page to avoid accidental resubmission on refresh.
 
-This intentionally uses the requested legacy stack. Spring Boot 2.x and Java 8
-are not recommended defaults for new production systems. This sample has no
-authentication or CSRF protection and is intended for local learning, not
+This intentionally used a legacy stack as the modernization baseline. Spring Boot 2.x
+and Java 8 are not recommended defaults for new production systems; this
+application has been upgraded to Spring Boot 4.2.1 and Java 25. This sample has
+no authentication or CSRF protection and is intended for local learning, not
 public production use. The optional Azure configuration above exposes it only
 as a disposable demo with these limitations.
