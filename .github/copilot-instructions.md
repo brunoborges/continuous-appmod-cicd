@@ -1,6 +1,6 @@
 # Repository context
 
-`continuous-appmod` contains a sample Java 8 todo application built with Spring Boot 2.7.18, Spring MVC, Thymeleaf, Spring Data JPA, Hibernate, and an in-memory H2 database. This deliberately legacy stack provides a baseline for later modernization.
+`continuous-appmod` contains a sample Java 25 (LTS) todo application built with Spring Boot 4.0.0 (Spring Framework 7.x), Spring MVC, Thymeleaf, Spring Data JPA, Hibernate, and an in-memory H2 database. The application was upgraded from the original Java 8 / Spring Boot 2.7.18 baseline as a modernization sample.
 
 ## Application commands and architecture
 
@@ -9,7 +9,7 @@
 - Run a single test class: `mvn -Dtest=TodoServiceTest test`.
 - Run the packaged application: `java -jar target/todo-webapp-0.0.1-SNAPSHOT.jar`.
 
-Use Java 8-compatible syntax and APIs and `javax.persistence` / `javax.validation` imports for the current Spring Boot 2.x baseline.
+Use Java 25-compatible syntax and APIs and `jakarta.persistence` / `jakarta.validation` imports for the current Spring Boot 4.x baseline.
 
 `TodoController` validates `TodoForm` input and delegates to transactional `TodoService` methods. `TodoRepository` persists the `Todo` JPA entity; modifying JPQL queries perform atomic completion toggles and deletion and flush/clear the persistence context. Thymeleaf renders `templates/index.html`, with CSS under `static/css/`.
 
